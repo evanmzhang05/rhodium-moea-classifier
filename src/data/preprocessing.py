@@ -1,5 +1,5 @@
 # prepares the NYC Airbnb data for the price-bracket classifier.
-# run from repo root: python3 -m src.data.prepare_data
+# run from repo root: python3 -m src.data.preprocessing
 
 import json
 from pathlib import Path
