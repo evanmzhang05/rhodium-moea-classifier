@@ -2,8 +2,5 @@ numpy
 pandas
 scikit-learn
 matplotlib
-scipy
 pyyaml
-jupyter
-pytest
 rhodium
