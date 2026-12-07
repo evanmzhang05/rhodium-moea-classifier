@@ -1,4 +1,4 @@
 data:
-  raw_path: data/raw/<your-file>.csv
-  processed_path: data/processed/listings_clean.csv
+  raw_path: data/raw/AB_NYC_2019.csv
+  processed_dir: data/processed
 random_seed: 42
