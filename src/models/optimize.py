@@ -8,8 +8,10 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from rhodium import Model, Parameter, RealLever, Response, optimize
 
+from src.models.convergence import history
 from src.models.evaluate import load_split, predict, score
 
 N_WEIGHTS = 42
@@ -46,16 +48,23 @@ def main():
     model = make_model(X, y, borough)
 
     start = time.time()
-    output = optimize(model, "NSGAII", args.nfe)
+    # same NSGA-II as before, but it also records hypervolume as it runs
+    output = optimize(model, "TrackedNSGAII", args.nfe, module="src.models.convergence")
     print("time (s):", round(time.time() - start, 1))
 
-    df = output.as_dataframe()
     out_dir = Path("results")
     out_dir.mkdir(exist_ok=True)
-    df.to_csv(out_dir / f"pareto_nfe{args.nfe}_seed{args.seed}.csv", index=False)
+    name = f"nfe{args.nfe}_seed{args.seed}"
+
+    df = output.as_dataframe()
+    df.to_csv(out_dir / f"pareto_{name}.csv", index=False)
+
+    hv = pd.DataFrame(history, columns=["nfe", "hypervolume"])
+    hv.to_csv(out_dir / f"hypervolume_{name}.csv", index=False)
 
     print("pareto solutions:", len(df))
     print(df[["overall_error", "worst_borough_error", "severe_error"]].describe().round(3))
+    print("final hypervolume:", round(hv["hypervolume"].iloc[-1], 4))
 
 
 if __name__ == "__main__":
