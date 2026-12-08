@@ -18,9 +18,11 @@ Download `AB_NYC_2019.csv` into `data/raw/`. The raw and processed data are not 
 configs/          paths and random seed
 data/raw/         raw Kaggle CSV
 data/processed/   train/val/test splits, generated
-results/          baseline scores and weights
+results/          baseline and NSGA-II results, reference set, test scores
+results/figures/  figures for the report
 src/data/         cleaning, features, split, price cutoffs, scaling
-src/models/       objective functions and baseline models
+src/models/       objectives, baselines, Rhodium optimization, analysis
+src/utils/        plotting
 ```
 
 ## How to run
@@ -34,4 +36,9 @@ pip install -r requirements.txt
 
 python3 -m src.data.preprocessing    # builds data/processed/
 python3 -m src.models.train_model    # trains baselines, writes results/
+# NSGA-II runs used in the report (writes results/)
+for seed in 42 43 44; do python3 -m src.models.optimize --nfe 50000 --seed $seed; done
+python3 -m src.models.optimize --nfe 100000 --seed 42
+
+python3 -m src.models.analyze        # reference set, test scores, figures
 ```
