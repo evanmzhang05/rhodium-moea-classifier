@@ -10,7 +10,7 @@ import pandas as pd
 from src.models.evaluate import BOROUGHS, load_split, predict, score
 from src.utils import plots
 
-RUNS = ["nfe50000_seed42", "nfe50000_seed43", "nfe50000_seed44", "nfe100000_seed42"]
+RUNS = ["nfe70000_seed42", "nfe70000_seed43", "nfe70000_seed44"]
 OBJECTIVES = ["overall_error", "worst_borough_error", "severe_error"]
 WEIGHT_COLS = [f"w{i}" for i in range(42)]
 
@@ -99,8 +99,8 @@ def main():
     plots.parallel(ref, reps, baselines, "test", fig_dir / "parallel_test.png")
     curves = {
         "Seed 42, 100k": pd.read_csv(results / "hypervolume_nfe100000_seed42.csv"),
-        "Seed 43, 50k": pd.read_csv(results / "hypervolume_nfe50000_seed43.csv"),
-        "Seed 44, 50k": pd.read_csv(results / "hypervolume_nfe50000_seed44.csv"),
+        "Seed 43, 70k": pd.read_csv(results / "hypervolume_nfe70000_seed43.csv"),
+        "Seed 44, 70k": pd.read_csv(results / "hypervolume_nfe70000_seed44.csv"),
     }
     plots.hypervolume(curves, fig_dir / "hypervolume.png")
     counts = {bb: int(np.sum(b == bb)) for bb in BOROUGHS}

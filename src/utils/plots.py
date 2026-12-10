@@ -36,7 +36,7 @@ def tradeoffs(ref, reps, baselines, split, path):
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
     for ax, (i, j) in zip(axes, pairs):
         x, y = OBJECTIVES[i], OBJECTIVES[j]
-        ax.scatter(ref[f"{x}_{split}"], ref[f"{y}_{split}"], s=12, color=GRAY, label="NSGA-II reference set")
+        ax.scatter(ref[f"{x}_{split}"], ref[f"{y}_{split}"], s=12, color=GRAY, label="Alternative set")
         for name, row in reps.iterrows():
             ax.scatter(row[f"{x}_{split}"], row[f"{y}_{split}"], s=60, color=REP_COLORS[name],
                        edgecolor="white", linewidth=1.5, zorder=3, label=REP_NAMES[name])
