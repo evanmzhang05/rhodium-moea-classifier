@@ -3,7 +3,7 @@
 **Author:** Evan Zhang (emz44) \
 **Course:** ENMGT5980: Decision Framing and Analytics, Cornell University, Fall 2026
 
-A multinomial logistic regression classifier sorts NYC Airbnb listings into low, medium and high price brackets. Rhodium's NSGA-II searches directly over the model's 42 weights against three objectives: overall error, worst-borough error and severe (two-bracket) error. The resulting Pareto set is compared with single-objective baselines trained with L-BFGS and SGD in scikit-learn.
+A linear classifier sorts NYC Airbnb listings into low, medium and high price brackets. Rhodium's NSGA-II searches directly over the model's 42 weights against three objectives: overall error, worst-borough error and severe (two-bracket) error. The resulting Pareto set is compared with single-objective baselines trained with L-BFGS and SGD in scikit-learn.
 
 ## Data
 
